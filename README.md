@@ -51,15 +51,15 @@ git clone --recursive https://github.com/qelectrotech/qelectrotech-source-mirror
 
 Here are the technical choices made for the software development:
 
+*   Coding language: [C++]
 *   Integrated development environment: [Qt Framework](https://www.qt.io/ide/)
 *   Libraries: Qt 6.x
 *   [KF6 Framework](https://github.com/KDE)
-    [Cmake](https://cmake.org/install/)
-    [kcoreaddons](https://invent.kde.org/frameworks/kcoreaddons)
-    [kwidgetsaddons](https://invent.kde.org/frameworks/kwidgetsaddons).
-*   Coding language: [C++](https://en.wikipedia.org/wiki/C%2B%2B)
+  +    [kcoreaddons](https://invent.kde.org/frameworks/kcoreaddons)
+  +    [kwidgetsaddons](https://invent.kde.org/frameworks/kwidgetsaddons).
+
 *   GUI translations: [Qt Linguist](http://doc.qt.io/qt-6/qtlinguist-index.html)
-*   Version control: [GIT](https://github.com/qelectrotech/qelectrotech-source-mirror.git)
+
 *   Doxygen documentation :[Doxygen](https://download.qelectrotech.org/qet/doxygen/html/)
 *   QtCreator qch doxygen :[QElectroTech.qch](https://download.qelectrotech.org/qet/doxygen/QElectroTech.qch)
 *   File format for projects, elements and titleblocks: [XML](http://www.w3schools.com/xml/xml_whatis.asp)
