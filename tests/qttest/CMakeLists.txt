@@ -2948,6 +2948,26 @@ qet_add_app_test(tst_wirenumberpattern tst_wirenumberpattern.cpp)
 # it is listed. cmake_language(DEFER) needs CMake 3.19, and without
 # ENVIRONMENT_MODIFICATION (3.22) only the warning below is left.
 function(qet_apply_test_settings)
+  # Headless runs: a test that does not choose a platform itself gets Qt's
+  # offscreen platform so it runs without an X server. Tests that set a
+  # platform of their own (tst_dialogplacement's configfile, ...) keep it.
+  get_property(qet_qttests DIRECTORY PROPERTY TESTS)
+  foreach(qet_qttest IN LISTS qet_qttests)
+    get_test_property(${qet_qttest} ENVIRONMENT qet_test_env)
+    if(qet_test_env STREQUAL "NOTFOUND" OR NOT "${qet_test_env}" MATCHES "QT_QPA_PLATFORM=")
+      if(NOT CMAKE_VERSION VERSION_LESS 3.22)
+        set_property(TEST ${qet_qttest} APPEND PROPERTY ENVIRONMENT_MODIFICATION
+          "QT_QPA_PLATFORM=set:offscreen")
+      elseif(qet_test_env STREQUAL "NOTFOUND")
+        set_tests_properties(${qet_qttest} PROPERTIES
+          ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+      else()
+        set_tests_properties(${qet_qttest} PROPERTIES
+          ENVIRONMENT "${qet_test_env};QT_QPA_PLATFORM=offscreen")
+      endif()
+    endif()
+  endforeach()
+
   # MSVC: the tests need Qt's DLLs, and a Visual Studio build does not put
   # Qt's bin folder on PATH. ENVIRONMENT_MODIFICATION puts it in front of
   # PATH for every test and keeps the ENVIRONMENT each test sets
