@@ -10,3 +10,4 @@ doc/*
 QElectroTech.tag
 !doc/doc-utils
 ui_*.h
+build/
