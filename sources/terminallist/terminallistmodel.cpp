@@ -23,6 +23,7 @@
 #include <qetproject.h>
 #include <qetxml.h>
 #include <TerminalStrip/terminalstrip.h>
+#include <TerminalStrip/terminalstripbridge.h>
 #include <utils/qetutils.h>
 
 #include <QFont>

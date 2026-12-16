@@ -467,7 +467,7 @@ void writeKept(QDomDocument &document, QDomElement &folio, const QSqlDatabase &d
 	query.exec();
 	while (query.next()) {
 		QDomDocument part;
-		part.setContent(query.value(0).toString(), QDomDocument::ParseOption::PreserveSpacingOnlyNodes);
+		part.setContent(query.value(0).toString());
 		const QDomElement item = part.documentElement();
 		const QString list_tag = item.tagName() == QLatin1String("conductor")
 				? QStringLiteral("conductors") : QStringLiteral("elements");
@@ -583,7 +583,7 @@ QDomElement collectionOf(QDomDocument &document, const QSqlDatabase &db)
 		//Each symbol parsed on its own document, all at once: the parsing
 		//was 2.3 s of 3.8 s opening f2099's 404 symbols one after another
 	QtConcurrent::blockingMap(entries, [](Entry &entry) {
-		entry.parsed.setContent(entry.content, QDomDocument::ParseOption::PreserveSpacingOnlyNodes);
+		entry.parsed.setContent(entry.content);
 	});
 	for (Entry &entry : entries) {
 		QDomElement item = document.importNode(entry.parsed.documentElement(), true).toElement();
@@ -643,7 +643,7 @@ QDomDocument projectDataBase::toDocument(const QSqlDatabase &db, bool deferred_f
 	QDomElement templates = document.createElement(QStringLiteral("titleblocktemplates"));
 	while (query.next()) {
 		QDomDocument part;
-		part.setContent(query.value(0).toString(), QDomDocument::ParseOption::PreserveSpacingOnlyNodes);
+		part.setContent(query.value(0).toString());
 		templates.appendChild(document.importNode(part.documentElement(), true));
 	}
 	if (templates.hasChildNodes()) project.appendChild(templates);

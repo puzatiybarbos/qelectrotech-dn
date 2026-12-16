@@ -36,6 +36,14 @@
 namespace {
 
 /**
+	@brief Whether two points are at the same place, within qFuzzyCompare tolerance
+*/
+bool samePoint(const QPointF &a, const QPointF &b)
+{
+	return qFuzzyCompare(a.x(), b.x()) && qFuzzyCompare(a.y(), b.y());
+}
+
+/**
 	@brief Where two segments cross, if they do at all.
 
 	Done by hand rather than with QLineF::intersects() because the
@@ -138,7 +146,7 @@ QList<CableCrossing> CableManager::crossedConductors(Diagram *diagram, const QLi
 	}
 
 	const QPointF start = line.p1();
-	if (qFuzzyCompare(start, line.p2())) {
+	if (samePoint(start, line.p2())) {
 		return crossings;
 	}
 
@@ -189,7 +197,7 @@ bool CableManager::crossingOf(Diagram *diagram,
 
 	const QPointF start = line.p1();
 	const QPointF end = line.p2();
-	if (qFuzzyCompare(start, end)) return false;
+	if (samePoint(start, end)) return false;
 
 		//Work in the conductor's own coordinates: its path is stored
 		//there, and a conductor is never where it was when it was

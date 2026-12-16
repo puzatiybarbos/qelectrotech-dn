@@ -55,6 +55,7 @@
 #include "ui/dialogwaiting.h"
 #include "ui/importelementdialog.h"
 #include "TerminalStrip/terminalstrip.h"
+#include "TerminalStrip/terminalstripbridge.h"
 #include "qetxml.h"
 #include "qetinformation.h"
 #include "qetversion.h"

@@ -67,11 +67,9 @@ class tst_updateelements : public QObject
 		{
 			auto *collection = m_diagram->project()->embeddedElementCollection();
 			collection->removeElement(QStringLiteral("import/t.elmt"));
+			Q_UNUSED(spacing);
 			QDomDocument document;
-			if (spacing)
-				document.setContent(xml, QDomDocument::ParseOption::PreserveSpacingOnlyNodes);
-			else
-				document.setContent(xml);
+			document.setContent(xml);
 			if (!collection->addElementDefinition(QStringLiteral("import"), QStringLiteral("t"), document.documentElement()))
 				return nullptr;
 			int state = 0;

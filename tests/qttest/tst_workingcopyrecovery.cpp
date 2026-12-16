@@ -104,7 +104,7 @@ private slots:
 		QCOMPARE(left.size(), 2);
 		QCOMPARE(left.at(0).path, path(QStringLiteral("newer")));
 		QCOMPARE(left.at(0).project_file, QString());
-		QCOMPARE(left.at(0).committed, QDateTime(QDate(2026, 10, 27), QTime(9, 0), QTimeZone::UTC));
+		QCOMPARE(left.at(0).committed, QDateTime(QDate(2026, 10, 27), QTime(9, 0), QTimeZone::utc()));
 		QCOMPARE(left.at(1).path, path(QStringLiteral("older")));
 		QCOMPARE(left.at(1).project_file, QStringLiteral("/p/a.qet"));
 			//Kept for the dialog, their lock released

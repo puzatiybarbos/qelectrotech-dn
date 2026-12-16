@@ -9971,7 +9971,7 @@ void projectDataBase::appendForeignBlocks(QDomElement &parent, const QStringList
 {
 	for (const QString &text : blocks) {
 		QDomDocument part;
-		if (!part.setContent(text, QDomDocument::ParseOption::PreserveSpacingOnlyNodes)) continue;
+		if (!part.setContent(text)) continue;
 		const QDomElement block = part.documentElement();
 		if (!parent.firstChildElement(block.tagName()).isNull()) continue;
 		parent.appendChild(parent.ownerDocument().importNode(block, true));
